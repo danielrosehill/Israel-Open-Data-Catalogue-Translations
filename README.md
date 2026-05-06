@@ -7,11 +7,25 @@ The portal's UI is Hebrew-only; this file is intended as a drop-in lookup
 layer for tools, dashboards, and research workflows that need readable
 English labels and descriptions for the catalogue.
 
-## File
+## Layout
 
-- **`translations.json`** — JSON object keyed by dataset slug (the same
-  identifier used by `https://data.gov.il/dataset/<slug>` and the CKAN API's
-  `package_show?id=<slug>`).
+```
+translations.json              ← always-latest pointer (mirrors most recent snapshot)
+snapshots/
+  2026-05-06/
+    translations.json          ← immutable point-in-time export
+    README.md
+  …
+```
+
+- **`translations.json`** at the repo root tracks the most recent snapshot
+  and is what most consumers should pin against.
+- **`snapshots/<YYYY-MM-DD>/translations.json`** is an immutable copy from
+  that date — useful for reproducible research and diffing across snapshots.
+
+The JSON is keyed by dataset slug (the same identifier used by
+`https://data.gov.il/dataset/<slug>` and the CKAN API's
+`package_show?id=<slug>`).
 
 ### Schema
 
